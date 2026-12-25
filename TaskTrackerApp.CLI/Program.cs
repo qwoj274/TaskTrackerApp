@@ -1,13 +1,9 @@
-﻿using TaskTrackerApp.Core;
-using System.CommandLine;
+﻿using System.CommandLine;
 using TaskTrackerApp.CLI.Interactions;
 using TaskStatus = TaskTrackerApp.Core.Data.TaskStatus;
 
-var tracker = new TaskTracker();
 
 TrackerInteractions.JsonFilePath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "tasks.json");
-TrackerInteractions.Tracker = tracker;
-
 
 var rootCommand = new RootCommand("Task Tracker CLI App");
 
@@ -27,6 +23,7 @@ var descriptionArg = new Argument<string>("description")
 {
     Description = "Description of task"
 };
+
 descriptionArg.Validators.Add(result =>
 {
     var description = result.GetValue(descriptionArg)!;
@@ -39,6 +36,7 @@ var taskStatusArg = new Argument<string>("status")
     Description = "Task Status",
     DefaultValueFactory = _ => string.Empty
 };
+
 taskStatusArg.AcceptOnlyFromAmong("done", "in-progress", "todo", string.Empty);
 
 addCommand.Add(descriptionArg);

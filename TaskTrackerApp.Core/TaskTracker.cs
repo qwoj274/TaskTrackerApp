@@ -41,7 +41,7 @@ namespace TaskTrackerApp.Core
             _tasks.TryGetValue(taskId, out var taskToMark);
             if (taskToMark == null)
                 return false;
-            taskToMark.Status = status;
+            taskToMark.ChangeStatus(status);
             return true;
         }
 

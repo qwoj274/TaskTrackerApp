@@ -9,7 +9,7 @@ namespace TaskTrackerApp.CLI.Interactions;
 public static class TrackerInteractions
 {
     public static string JsonFilePath { get; set; } = string.Empty;
-    public static TaskTracker Tracker { get; set; } = new TaskTracker();
+    private static readonly TaskTracker Tracker = new TaskTracker();
     
     public static void AddTask(string description)
     {
@@ -58,7 +58,7 @@ public static class TrackerInteractions
         table.AddColumns("ID", "Description", "Status", "Created at", "Updated at");
         foreach (var task in Tracker.GetTasks())
         {
-            table.AddRow(task.Id.ToString(), task.Description, Task.TaskStatusToString(task.Status), task.CreatedAt.ToString(), task.UpdatedAt.ToString() ?? string.Empty);
+            table.AddRow(task.Id.ToString(), task.Description, Task.TaskStatusToString(task.Status), task.CreatedAt.ToString(), task.UpdatedAt.ToString() ?? "Not updated yet.");
         }
         AnsiConsole.Write(table);
     }
@@ -71,7 +71,7 @@ public static class TrackerInteractions
         table.AddColumns("ID", "Description", "Created at", "Updated at");
         foreach (var task in Tracker.GetTasksByStatus(status))
         {
-            table.AddRow(task.Id.ToString(), task.Description, task.CreatedAt.ToString(), task.UpdatedAt.ToString() ?? string.Empty);
+            table.AddRow(task.Id.ToString(), task.Description, task.CreatedAt.ToString(), task.UpdatedAt.ToString() ?? "Not updated yet.");
         }
         AnsiConsole.Write(table);
     }
