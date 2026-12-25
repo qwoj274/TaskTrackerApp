@@ -1,5 +1,5 @@
 using Task = TaskTrackerApp.Core.Data.Task;
-using Newtonsoft.Json;
+using System.Text.Json;
 
 namespace TaskTrackerApp.CLI.Interactions.JSON;
 
@@ -14,7 +14,7 @@ public static class JsonActions
         
         using (var reader = new StreamReader(filePath))
         {
-            taskInfo = JsonConvert.DeserializeObject<Task[]>(reader.ReadToEnd()) ?? [];
+            taskInfo = JsonSerializer.Deserialize<Task[]>(reader.ReadToEnd()) ?? [];
         }
 
         return taskInfo;
@@ -22,7 +22,7 @@ public static class JsonActions
 
     public static void SaveData(Task[] tasks, string filePath)
     {
-        var jsonData = JsonConvert.SerializeObject(tasks, Formatting.Indented);
+        var jsonData = JsonSerializer.Serialize(tasks);
         using (var writer = new StreamWriter(filePath))
         {
             writer.Write(jsonData);

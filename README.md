@@ -7,7 +7,6 @@ TaskTracker - CLI-utility written entirely on C# that can help track your tasks 
 4. [x] List all tasks specified by task status (TO-Do\In progress\Done)
 5. [x] Stores all the data in tasks.json and loads data from this file if needed
 6. [ ] Do not use any external libraries or frameworks:
-    - Uses "[Newtonsoft.JSON](https://www.newtonsoft.com/json)" instead of System.Text.Json for the sake of convenience
     - Uses "[Spectre.Console](https://spectreconsole.net/)" for printing tables to the console
 
 # Architecture

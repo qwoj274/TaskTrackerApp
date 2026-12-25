@@ -1,13 +1,10 @@
-﻿using Newtonsoft.Json;
-
-namespace TaskTrackerApp.Core.Data
+﻿namespace TaskTrackerApp.Core.Data
 {
     public class Task(uint id, string description)
     {
-        [JsonProperty] public uint Id { get; private set; } = id;
-        [JsonProperty] public string Description { get; private set; } = description;
-
-        [JsonProperty]
+        public uint Id { get; private set; } = id;
+        public string Description { get; private set; } = description;
+        
         public TaskStatus Status
         {
             get;
@@ -18,8 +15,8 @@ namespace TaskTrackerApp.Core.Data
             }
         } = TaskStatus.Todo;
 
-        [JsonProperty] public DateTime CreatedAt { get; private set; } = DateTime.Now;
-        [JsonProperty] public DateTime? UpdatedAt { get; private set; } = null;
+        public DateTime CreatedAt { get; private set; } = DateTime.Now;
+        public DateTime? UpdatedAt { get; private set; } = null;
 
         public void Update(string description)
         {
