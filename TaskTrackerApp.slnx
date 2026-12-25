@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="TaskTrackerApp.CLI/TaskTrackerApp.CLI.csproj" />
+  <Project Path="TaskTrackerApp.Core/TaskTrackerApp.Core.csproj" />
+</Solution>
