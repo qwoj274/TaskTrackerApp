@@ -1,7 +1,8 @@
-using Task = TaskTrackerApp.Core.Data.Task;
+using System.IO;
 using System.Text.Json;
+using TaskTrackerApp.Core.Data;
 
-namespace TaskTrackerApp.CLI.Interactions.JSON;
+namespace TaskTrackerApp.Core.Interactions;
 
 public static class JsonActions
 {

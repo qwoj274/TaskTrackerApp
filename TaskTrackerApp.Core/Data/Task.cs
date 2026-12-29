@@ -1,4 +1,5 @@
-﻿using System.Text.Json.Serialization;
+﻿using System;
+using System.Text.Json.Serialization;
 
 namespace TaskTrackerApp.Core.Data
 {
@@ -8,7 +9,7 @@ namespace TaskTrackerApp.Core.Data
         public string Description { get; private set; } = description;
 
         public TaskStatus Status { get; set; } = TaskStatus.Todo;
-        
+
         [JsonInclude]
         public DateTime CreatedAt { get; private set; } = DateTime.Now;
         [JsonInclude]
@@ -36,7 +37,7 @@ namespace TaskTrackerApp.Core.Data
                 TaskStatus.InProgress => "In progress",
                 _ => string.Empty
             };
-        
+
     }
 
 }

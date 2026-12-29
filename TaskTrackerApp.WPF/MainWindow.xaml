@@ -1,0 +1,33 @@
+﻿<Window x:Class="TaskTrackerApp.WPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:TaskTrackerApp.WPF"
+        mc:Ignorable="d"
+        Title="Task Tracker" Height="450" Width="800">
+    <Grid>
+        <StackPanel>
+            <TextBlock Name="Heading" 
+                       HorizontalAlignment="Left" 
+                       VerticalAlignment="Top" 
+                       Padding="10" 
+                       Text="TASKS:"
+                       FontFamily="JetBrains Mono NL"
+                       FontSize="10">
+            </TextBlock>
+            <DataGrid x:Name="TasksGrid"
+                      AutoGenerateColumns="False"
+                      CanUserAddRows="False">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="ID" Binding="{Binding Id}"/>
+                    <DataGridTextColumn Header="Description" Binding="{Binding Description}"/>
+                    <DataGridTextColumn Header="Created At" Binding="{Binding CreatedAt}"/>
+                    <DataGridTextColumn Header="Updated At" Binding="{Binding UpdatedAt}"/>
+                    <DataGridTextColumn Header="Status" Binding="{Binding Status}"/>
+                </DataGrid.Columns>
+                
+            </DataGrid>
+        </StackPanel>
+    </Grid>
+</Window>

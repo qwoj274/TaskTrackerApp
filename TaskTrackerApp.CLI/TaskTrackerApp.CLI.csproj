@@ -4,11 +4,10 @@
         <OutputType>Exe</OutputType>
         <TargetFramework>net11.0</TargetFramework>
         <AssemblyName>task-cli</AssemblyName>
-        <ImplicitUsings>enable</ImplicitUsings>
+        <ImplicitUsings>disable</ImplicitUsings>
         <Nullable>enable</Nullable>
         <RootNamespace>TaskTrackerApp.CLI</RootNamespace>
         <PublishSingleFile>true</PublishSingleFile>
-        <SelfContained>false</SelfContained>
         <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     </PropertyGroup>
 
@@ -21,7 +20,6 @@
     </ItemGroup>
 
     <ItemGroup>
-      <PackageReference Include="Spectre.Console" Version="0.57.3-alpha.0.59" />
       <PackageReference Include="System.CommandLine" Version="3.0.1" />
     </ItemGroup>
 

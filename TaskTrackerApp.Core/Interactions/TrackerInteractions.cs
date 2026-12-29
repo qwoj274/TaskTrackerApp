@@ -1,15 +1,12 @@
 using Spectre.Console;
-using TaskTrackerApp.Core;
-using TaskTrackerApp.CLI.Interactions.JSON;
-using TaskStatus = TaskTrackerApp.Core.Data.TaskStatus;
-using Task = TaskTrackerApp.Core.Data.Task;
+using TaskTrackerApp.Core.Data;
 
-namespace TaskTrackerApp.CLI.Interactions;
+namespace TaskTrackerApp.Core.Interactions;
 
 public static class TrackerInteractions
 {
     public static string JsonFilePath { get; set; } = string.Empty;
-    private static readonly TaskTracker Tracker = new TaskTracker();
+    public static TaskTracker Tracker { get; private set; } = new TaskTracker();
     
     public static void AddTask(string description)
     {
