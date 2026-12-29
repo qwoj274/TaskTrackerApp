@@ -1,5 +1,6 @@
-﻿using Task = TaskTrackerApp.Core.Data.Task;
-using TaskStatus = TaskTrackerApp.Core.Data.TaskStatus;
+﻿using System.Linq;
+using System.Collections.Generic;
+using TaskTrackerApp.Core.Data;
 
 namespace TaskTrackerApp.Core
 {

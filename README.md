@@ -34,9 +34,10 @@ Commands:
     list <done|in-progress|todo>   Displays all tasks with specified status. If no status flag provided, shows all the 
                                    existing tasks.
 ```
+
 # Building from source
 Download and install latest [.NET SDK 11.0](https://dotnet.microsoft.com/download/dotnet/thank-you/sdk-11.0.101-windows-x64-installer), then clone my repo and build it:
-```
+```batch
 cd TaskTrackerApp.CLI
 dotnet publish
 ```
